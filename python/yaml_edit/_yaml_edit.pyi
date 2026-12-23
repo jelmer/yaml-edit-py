@@ -2,9 +2,7 @@
 
 import os
 from collections.abc import Iterable, Iterator
-from typing import Any, Literal, TypeAlias, overload
-
-from typing_extensions import Self
+from typing import Any, Literal, Self, TypeAlias, overload
 
 ScalarValueLike: TypeAlias = str | int | float | bool | None
 Key: TypeAlias = ScalarValueLike | ScalarValue | Node | Scalar
