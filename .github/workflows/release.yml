@@ -12,7 +12,9 @@ env:
 jobs:
   build-wheels:
     name: Wheels on ${{ matrix.os }} (${{ matrix.archs }})
-    runs-on: ${{ matrix.os }}
+    # GitHub is short of arm64 macOS runners, so cross-compile on Intel. The
+    # matrix keeps the old label because required checks refer to it by name.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15-intel' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -36,6 +38,10 @@ jobs:
         uses: docker/setup-qemu-action@v3
         with:
           platforms: arm64
+
+      - name: Add Rust target
+        if: matrix.archs == 'arm64'
+        run: rustup target add aarch64-apple-darwin
 
       - name: Build wheels
         uses: pypa/cibuildwheel@v4.3
